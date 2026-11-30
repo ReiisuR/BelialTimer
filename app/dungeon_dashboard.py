@@ -1,9 +1,10 @@
 """Central de DGs com cartões temáticos e navegação por pesquisa."""
 
+import logging
 from pathlib import Path
 
-from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QPixmap
+from PySide6.QtCore import QSize, Qt, Signal
+from PySide6.QtGui import QImageReader, QPixmap
 from PySide6.QtWidgets import (
     QFrame, QGridLayout, QHBoxLayout, QLabel, QLineEdit, QMessageBox,
     QPushButton, QScrollArea, QVBoxLayout, QWidget
@@ -13,6 +14,8 @@ from .design_system.tokens import BASE_QSS
 from .design_system.theme_manager import get_dungeon_theme
 from .dungeon_catalog import filter_dungeons
 
+
+logger = logging.getLogger(__name__)
 
 BANNER_DIR = Path(__file__).resolve().parents[1] / "assets" / "banners"
 BANNER_FILES = {
@@ -53,11 +56,9 @@ class DungeonBanner(QLabel):
         ))
 
     def sizeHint(self):
-        from PySide6.QtCore import QSize
         return QSize(240, 120)
 
     def minimumSizeHint(self):
-        from PySide6.QtCore import QSize
         return QSize(0, 120)
 
 
@@ -84,12 +85,15 @@ class DungeonCard(QFrame):
             % (theme["banner"], theme["accent"])
         )
         filename = BANNER_FILES.get(dungeon["id"])
-        image_path = str(BANNER_DIR / filename) if filename else theme.get("image")
-        if image_path:
-            image = QPixmap(image_path)
-            if not image.isNull():
-                self.banner.set_source(image)
-        if self.banner.pixmap() is None or self.banner.pixmap().isNull():
+        if filename:
+            path = BANNER_DIR / filename
+            reader = QImageReader(str(path), b"webp")
+            image = reader.read()
+            if image.isNull():
+                logger.debug("Falha ao carregar banner %s: %s", path, reader.errorString())
+            else:
+                self.banner.set_source(QPixmap.fromImage(image))
+        if self.banner.source.isNull():
             self.banner.setText("◆  " + (dungeon["acronym"] or dungeon["name"]).upper())
         root.addWidget(self.banner)
 

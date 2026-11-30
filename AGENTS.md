@@ -30,6 +30,15 @@ Aplicativo Python 3.12 / PySide6 para Digimon Masters Online. O projeto evolui d
 - `app/design_system/`: tokens e temas.
 - `tests/`: testes unittest; `assets/`: artes; `build_release.ps1`: pacote Windows.
 
+## Banners da Central
+
+As artes originais ficam em `assets/banners/`. O catálogo de arquivos em
+`app/dungeon_dashboard.py` espera `belial.webp`, `imperador.webp`,
+`base_imperador.webp`, `sdg.webp`, `darkweb.webp` e `never.webp`.
+Mantenha os nomes e o formato WebP. O cartão mostra sua sigla ou nome quando
+a imagem não pode ser carregada. O log em nível DEBUG informa o caminho e o
+erro de leitura reportado pelo Qt.
+
 ## Prioridade imediata
 
 **Bug reportado:** trocar a arte em Configurações não alterou visualmente a imagem no compacto para o usuário. A implementação já possui `compact_art`, `set_character_art()` e prévia no diálogo, mas isso **não comprova** que o fluxo funcione na tela real.

@@ -1,6 +1,6 @@
 # Roadmap — BelialTimer
 
-> Estado de referência: 20/11/2026. Atualize este documento conforme as mudanças forem implementadas e testadas.
+> Estado de referência: 30/11/2026. Atualize este documento conforme as mudanças forem implementadas e testadas.
 > "Implementado" significa presente no código; não implica validação visual no Windows.
 
 ## Visão do produto
@@ -19,6 +19,7 @@ O BelialTimer está evoluindo de um timer exclusivo do Belial para uma **Central
 ## Situação atual
 
 ### Implementado no código
+- [x] Seis banners WebP originais na Central, com recorte central proporcional e exibição verificada no Windows.
 - [x] Central de DGs com seis cartões, busca por nome/sigla/NPC e filtros de dificuldade.
 - [x] Pesadelo abre o timer existente do Belial no modo compacto.
 - [x] Retorno do timer à Central via X/CENTRAL.
@@ -81,7 +82,9 @@ O BelialTimer está evoluindo de um timer exclusivo do Belial para uma **Central
 
 ## Registro de validação
 
-Último resultado de testes **informado pelo usuário antes das alterações recentes**: 90 testes aprovados. Depois foram adicionados novos testes e mudanças; executar a suíte para obter a contagem atual. Não usar uma contagem esperada como prova de execução.
+Em 30/11/2026, os 96 testes passaram com Python 3.12 e PySide6 6.11.2 no
+Windows. Os seis WebP originais abriram com `QImageReader` e `QPixmap`, e
+foram conferidos em uma captura da Central.
 
 Comandos:
 ```powershell

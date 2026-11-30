@@ -37,7 +37,7 @@ class SettingsDialogTests(unittest.TestCase):
         self.assertEqual(dialog.tabs.count(), 2)
         self.assertEqual(
             [dialog.tabs.tabText(index) for index in range(dialog.tabs.count())],
-            ["Geral", "Mecânicas"]
+            ["Geral", "Belial"]
         )
         self.assertEqual(dialog.mechanics_table.rowCount(), 20)
         self.assertEqual(dialog.background_opacity_slider.minimum(), 0)
