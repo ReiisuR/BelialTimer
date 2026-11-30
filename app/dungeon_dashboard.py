@@ -1,5 +1,7 @@
 """Central de DGs com cartões temáticos e navegação por pesquisa."""
 
+from pathlib import Path
+
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
@@ -12,6 +14,53 @@ from .design_system.theme_manager import get_dungeon_theme
 from .dungeon_catalog import filter_dungeons
 
 
+BANNER_DIR = Path(__file__).resolve().parents[1] / "assets" / "banners"
+BANNER_FILES = {
+    "pesadelo": "belial.webp",
+    "imperador": "imperador.webp",
+    "base-imperador": "base_imperador.webp",
+    "sdg": "sdg.webp",
+    "darkweb": "darkweb.webp",
+    "never": "never.webp",
+}
+
+
+class DungeonBanner(QLabel):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.source = QPixmap()
+        self.setMinimumWidth(0)
+
+    def set_source(self, pixmap):
+        self.source = pixmap
+        self.refresh_image()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.refresh_image()
+
+    def refresh_image(self):
+        if self.source.isNull() or self.width() <= 0 or self.height() <= 0:
+            return
+        scaled = self.source.scaled(
+            self.size(), Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+            Qt.TransformationMode.SmoothTransformation,
+        )
+        self.setPixmap(scaled.copy(
+            (scaled.width() - self.width()) // 2,
+            (scaled.height() - self.height()) // 2,
+            self.width(), self.height(),
+        ))
+
+    def sizeHint(self):
+        from PySide6.QtCore import QSize
+        return QSize(240, 120)
+
+    def minimumSizeHint(self):
+        from PySide6.QtCore import QSize
+        return QSize(0, 120)
+
+
 class DungeonCard(QFrame):
     selected = Signal(str)
 
@@ -19,7 +68,7 @@ class DungeonCard(QFrame):
         super().__init__(parent)
         self.dungeon = dungeon
         self.setObjectName("dungeonCard")
-        self.setMinimumHeight(226)
+        self.setMinimumHeight(272)
         self.setMaximumWidth(420)
         theme = get_dungeon_theme(dungeon["theme"])
 
@@ -27,22 +76,19 @@ class DungeonCard(QFrame):
         root.setContentsMargins(12, 12, 12, 12)
         root.setSpacing(8)
 
-        self.banner = QLabel()
-        self.banner.setFixedHeight(74)
+        self.banner = DungeonBanner()
+        self.banner.setFixedHeight(120)
         self.banner.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.banner.setStyleSheet(
             "background: %s; border-radius: 7px; color: %s;"
             % (theme["banner"], theme["accent"])
         )
-        image_path = theme.get("image")
+        filename = BANNER_FILES.get(dungeon["id"])
+        image_path = str(BANNER_DIR / filename) if filename else theme.get("image")
         if image_path:
             image = QPixmap(image_path)
             if not image.isNull():
-                self.banner.setPixmap(image.scaled(
-                    400, 74,
-                    Qt.AspectRatioMode.KeepAspectRatioByExpanding,
-                    Qt.TransformationMode.SmoothTransformation,
-                ))
+                self.banner.set_source(image)
         if self.banner.pixmap() is None or self.banner.pixmap().isNull():
             self.banner.setText("◆  " + (dungeon["acronym"] or dungeon["name"]).upper())
         root.addWidget(self.banner)
