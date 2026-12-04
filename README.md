@@ -20,7 +20,7 @@ Um timer para ajudar a acompanhar as mecânicas da luta contra Belial, com conta
 
 ## Central de DGs
 
-O aplicativo inicia no **painel de DGs**. Selecione **Pesadelo > Abrir Timer** para abrir a janela compacta com a contagem e os alertas. O painel apresenta seis cartões temáticos para Imperador Digimon, Base do Imperador, Pesadelo (Belial), Destruição e Regeneração, DarkWeb e Terra do Nunca. Há pesquisa por nome, sigla ou NPC e filtros por dificuldade. Em Terra do Nunca, **Ver informações** abre o guia de mecânicas por HP, com resumo, detalhes e dicas. Nas outras DGs sem timer, o botão exibe informações de acesso.
+O aplicativo inicia no **painel de DGs**. Selecione **Pesadelo > Abrir Timer** para abrir a janela compacta com a contagem e os alertas. O painel apresenta seis cartões temáticos para Imperador Digimon, Base do Imperador, Pesadelo (Belial), Destruição e Regeneração, DarkWeb e Terra do Nunca. Há pesquisa por nome, sigla ou NPC e filtros por dificuldade. Em Terra do Nunca, **Abrir guia** abre o guia de mecânicas por HP, com resumo, detalhes e dicas. Nas outras DGs sem timer, **Ver acesso** exibe o NPC, o local e as dificuldades cadastradas.
 
 Nesta primeira etapa, a janela normal antiga ainda existe como visualização secundária do Belial; sua substituição completa pelo painel será feita em uma etapa posterior.
 

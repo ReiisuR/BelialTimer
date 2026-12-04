@@ -2,6 +2,9 @@
 
 ## Em desenvolvimento
 
+- A barra lateral da Central se adapta ao botão **Configurações**. Os cartões
+  indicam se abrem um timer, um guia ou as informações de acesso.
+
 - Recuperado o painel da Terra do Nunca da versão local, com resumo por HP,
   detalhes e dicas, moldura original e retorno à Central.
 

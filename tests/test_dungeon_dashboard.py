@@ -7,7 +7,7 @@ from unittest.mock import patch
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtGui import QColor, QImage, QImageReader, QPixmap
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QScrollArea
 from app.dungeon_dashboard import BANNER_DIR, BANNER_FILES, DungeonDashboard
 
 
@@ -161,6 +161,28 @@ class DungeonDashboardTests(unittest.TestCase):
                 finally:
                     dashboard.close()
                 self.assertFalse(guide.isVisible())
+
+    def test_card_actions_describe_what_each_dungeon_opens(self):
+        dashboard = DungeonDashboard()
+        self.addCleanup(dashboard.close)
+        actions = {card.dungeon["id"]: card.action_button.text() for card in dashboard.cards}
+        self.assertEqual(actions.pop("pesadelo"), "ABRIR TIMER")
+        self.assertEqual(actions.pop("never"), "ABRIR GUIA")
+        self.assertEqual(set(actions.values()), {"VER ACESSO"})
+
+    def test_sidebar_and_card_grid_fit_at_minimum_window_size(self):
+        dashboard = DungeonDashboard()
+        self.addCleanup(dashboard.close)
+        dashboard.resize(dashboard.minimumSize())
+        dashboard.show()
+        self.application.processEvents()
+        settings = dashboard.settings_button
+        self.assertEqual(dashboard.size(), dashboard.minimumSize())
+        self.assertGreaterEqual(settings.width(), settings.sizeHint().width())
+        self.assertTrue(settings.parentWidget().rect().contains(settings.geometry()))
+        scroll = dashboard.findChild(QScrollArea)
+        self.assertEqual(scroll.horizontalScrollBar().maximum(), 0)
+        self.assertGreater(scroll.verticalScrollBar().maximum(), 0)
 
     def test_dashboard_is_not_always_on_top(self):
         dashboard = DungeonDashboard()

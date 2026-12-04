@@ -19,7 +19,7 @@ O BelialTimer está evoluindo de um timer exclusivo do Belial para uma **Central
 ## Situação atual
 
 ### Implementado no código
-- [x] **Terra do Nunca** abre o guia recuperado da versão local em **Ver informações**, com resumo e detalhes de sete mecânicas por HP.
+- [x] **Terra do Nunca** abre o guia recuperado da versão local em **Abrir guia**, com resumo e detalhes de sete mecânicas por HP.
 - [x] Seis banners WebP originais na Central, com recorte central proporcional e exibição verificada no Windows.
 - [x] Central de DGs com seis cartões, busca por nome/sigla/NPC e filtros de dificuldade.
 - [x] Pesadelo abre o timer existente do Belial no modo compacto.

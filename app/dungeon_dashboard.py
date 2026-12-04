@@ -119,9 +119,12 @@ class DungeonCard(QFrame):
         variants.setWordWrap(True)
         root.addWidget(variants)
 
-        button = QPushButton(
-            "ABRIR TIMER" if dungeon["type"] == "timer" else "VER INFORMAÇÕES"
-        )
+        action = "VER ACESSO"
+        if dungeon["type"] == "timer":
+            action = "ABRIR TIMER"
+        elif dungeon["id"] == "never":
+            action = "ABRIR GUIA"
+        button = QPushButton(action)
         button.clicked.connect(lambda: self.selected.emit(dungeon["id"]))
         if dungeon["type"] != "timer":
             button.setStyleSheet("background: #39313E; border-color: #574251;")
@@ -149,7 +152,6 @@ class DungeonDashboard(QWidget):
 
         sidebar = QFrame()
         sidebar.setObjectName("sidebar")
-        sidebar.setFixedWidth(154)
         side_layout = QVBoxLayout(sidebar)
         side_layout.setContentsMargins(14, 24, 14, 18)
         side_layout.setSpacing(12)
@@ -159,7 +161,7 @@ class DungeonDashboard(QWidget):
         nav = QLabel("◆  DGs")
         nav.setStyleSheet("color: #F4EDF1; font-weight: bold; padding: 12px 4px;")
         side_layout.addWidget(nav)
-        self.settings_button = QPushButton("⚙  CONFIGURAÇÕES")
+        self.settings_button = QPushButton("Configurações")
         self.settings_button.setObjectName("settingsNavigation")
         self.settings_button.setToolTip("Configurar timer, alertas e mecânicas.")
         self.settings_button.clicked.connect(self.settings_requested.emit)
@@ -176,6 +178,7 @@ class DungeonDashboard(QWidget):
         content_layout.addWidget(heading)
         description = QLabel("Escolha uma DG para consultar informações ou abrir o timer.")
         description.setObjectName("subheading")
+        description.setWordWrap(True)
         content_layout.addWidget(description)
 
         self.search_input = QLineEdit()
@@ -239,6 +242,7 @@ class DungeonDashboard(QWidget):
         if not matches:
             empty = QLabel("Nenhuma DG encontrada para os filtros selecionados.")
             empty.setObjectName("subheading")
+            empty.setWordWrap(True)
             self.grid.addWidget(empty, 0, 0)
 
     def open_dungeon(self, dungeon_id):
