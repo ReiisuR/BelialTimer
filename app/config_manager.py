@@ -21,6 +21,8 @@ DEFAULT_CONFIG = {
     "opacities_linked": True,
     "header_art": "sentada",
     "compact_art": "cotovelo",
+    "show_character_art": True,
+    "neverland_position": None,
     "window_positions": {
         "normal": None,
         "compact": None
@@ -69,6 +71,7 @@ def load_config(path=None):
         "sound_enabled",
         "visual_alerts_enabled",
         "compact_mode",
+        "show_character_art",
         "test_mode"
     ):
         if key not in stored_config:
@@ -145,6 +148,17 @@ def load_config(path=None):
                     invalid_keys.append("window_positions.{}".format(mode))
         else:
             invalid_keys.append("window_positions")
+
+    if "neverland_position" in stored_config:
+        position = stored_config["neverland_position"]
+        if position is None or (
+            isinstance(position, list)
+            and len(position) == 2
+            and all(type(value) is int and -100000 <= value <= 100000 for value in position)
+        ):
+            config["neverland_position"] = position
+        else:
+            invalid_keys.append("neverland_position")
 
     if config["opacities_linked"]:
         config["text_opacity"] = config["background_opacity"]

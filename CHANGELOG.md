@@ -2,6 +2,9 @@
 
 ## Em desenvolvimento
 
+- Recuperado o painel da Terra do Nunca da versão local, com resumo por HP,
+  detalhes e dicas, moldura original e retorno à Central.
+
 - A Central de DGs carrega banners WebP pelo leitor do Qt e registra detalhes
   de falhas de leitura no log de depuração. Quando uma arte falta ou está
   inválida, o cartão exibe a sigla ou o nome da DG.

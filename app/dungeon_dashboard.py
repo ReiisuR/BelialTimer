@@ -141,6 +141,7 @@ class DungeonDashboard(QWidget):
         self.setMinimumSize(650, 470)
         self.setStyleSheet(BASE_QSS)
         self.cards = []
+        self._neverland_guide = None
 
         root = QHBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
@@ -244,6 +245,14 @@ class DungeonDashboard(QWidget):
         if dungeon_id == "pesadelo":
             self.belial_requested.emit()
             return
+        if dungeon_id == "never":
+            from .dungeon_guide import DungeonGuide
+
+            if self._neverland_guide is None:
+                self._neverland_guide = DungeonGuide(self)
+            self._neverland_guide.show()
+            self._neverland_guide.raise_()
+            return
         from .dungeon_catalog import DUNGEONS
         dungeon = next(d for d in DUNGEONS if d["id"] == dungeon_id)
         difficulty = ", ".join(dungeon["difficulties"]) or "A definir"
@@ -255,3 +264,8 @@ class DungeonDashboard(QWidget):
                 dungeon["npc"], dungeon["location"], difficulty
             ),
         )
+
+    def closeEvent(self, event):
+        if self._neverland_guide is not None:
+            self._neverland_guide.close()
+        super().closeEvent(event)

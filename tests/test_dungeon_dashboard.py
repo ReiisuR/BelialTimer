@@ -126,6 +126,42 @@ class DungeonDashboardTests(unittest.TestCase):
         self.assertEqual([card.dungeon["id"] for card in dashboard.cards], ["pesadelo"])
         dashboard.close()
 
+    def test_neverland_card_opens_guide_and_reuses_it_after_returning(self):
+        from app.config_manager import DEFAULT_CONFIG, save_config
+        from app.dungeon_guide import DungeonGuide
+        from PySide6.QtWidgets import QLabel, QPushButton
+
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "config.json"
+            save_config(DEFAULT_CONFIG, path)
+            with patch("app.dungeon_guide.get_config_path", return_value=path):
+                dashboard = DungeonDashboard()
+                try:
+                    dashboard.show()
+                    dashboard.search_input.setText("Neverland")
+                    self.assertEqual([card.dungeon["id"] for card in dashboard.cards], ["never"])
+                    card = dashboard.cards[0]
+                    self.assertFalse(card.banner.source.isNull())
+                    card.action_button.click()
+                    guide = dashboard.findChild(DungeonGuide)
+                    self.assertTrue(guide.isVisible())
+                    self.assertTrue(guide.summary.isVisible())
+                    guide.details_button.click()
+                    self.assertTrue(guide.details_scroll.isVisible())
+                    descriptions = guide.details_scroll.findChildren(QLabel, "detailText")
+                    self.assertEqual(len(descriptions), 7)
+                    self.assertIn("2%", descriptions[-1].text())
+                    central = next(button for button in guide.findChildren(QPushButton)
+                                   if button.text() == "Central")
+                    central.click()
+                    self.assertFalse(guide.isVisible())
+                    card.action_button.click()
+                    self.assertEqual(dashboard.findChildren(DungeonGuide), [guide])
+                    self.assertTrue(guide.isVisible())
+                finally:
+                    dashboard.close()
+                self.assertFalse(guide.isVisible())
+
     def test_dashboard_is_not_always_on_top(self):
         dashboard = DungeonDashboard()
         self.assertEqual(dashboard.windowTitle(), "BelialTimer | Central de DGs")

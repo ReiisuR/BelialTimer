@@ -35,7 +35,7 @@ DUNGEONS = (
         "id": "never", "name": "Terra do Nunca", "acronym": "NEVER",
         "npc": "Izzy", "location": "D-Terminal",
         "difficulties": (), "type": "guide", "theme": "never",
-        "description": "Guia de mecânicas em preparação.",
+        "description": "Mecânicas por HP: de 89% a 2%.",
     },
 )
 
@@ -45,7 +45,8 @@ def filter_dungeons(query="", difficulty="Todas"):
     results = []
     for dungeon in DUNGEONS:
         fields = (dungeon["name"], dungeon["acronym"], dungeon["npc"] or "",
-                  "Belial" if dungeon["id"] == "pesadelo" else "")
+                  "Belial" if dungeon["id"] == "pesadelo" else "",
+                  "Neverland" if dungeon["id"] == "never" else "")
         if search and not any(search in field.casefold() for field in fields):
             continue
         if difficulty != "Todas" and difficulty not in dungeon["difficulties"]:

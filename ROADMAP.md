@@ -19,6 +19,7 @@ O BelialTimer está evoluindo de um timer exclusivo do Belial para uma **Central
 ## Situação atual
 
 ### Implementado no código
+- [x] **Terra do Nunca** abre o guia recuperado da versão local em **Ver informações**, com resumo e detalhes de sete mecânicas por HP.
 - [x] Seis banners WebP originais na Central, com recorte central proporcional e exibição verificada no Windows.
 - [x] Central de DGs com seis cartões, busca por nome/sigla/NPC e filtros de dificuldade.
 - [x] Pesadelo abre o timer existente do Belial no modo compacto.
@@ -69,7 +70,7 @@ O BelialTimer está evoluindo de um timer exclusivo do Belial para uma **Central
 - [ ] Base do Imperador — CDGN/CDGE.
 - [ ] Destruição e Regeneração — SDG (Normal/Fácil).
 - [ ] DarkWeb — DW (dificuldades ainda não cadastradas).
-- [ ] Terra do Nunca — NEVER (dificuldades ainda não cadastradas).
+- [x] Terra do Nunca — NEVER com guia de mecânicas por HP. Dificuldades ainda não cadastradas.
 - [ ] Coletar e validar mecânicas e regras com o usuário antes de implementar alertas/timers.
 
 **Concluído quando:** cada DG tiver conteúdo validado e testes apropriados; não inventar dados.
@@ -81,6 +82,9 @@ O BelialTimer está evoluindo de um timer exclusivo do Belial para uma **Central
 - [ ] Fazer validação manual em Windows e regressão automatizada.
 
 ## Registro de validação
+
+Após recuperar o painel da Terra do Nunca, os 110 testes passaram no Windows.
+A validação inclui clique no cartão, detalhes, retorno à Central e reabertura.
 
 Em 30/11/2026, os 96 testes passaram com Python 3.12 e PySide6 6.11.2 no
 Windows. Os seis WebP originais abriram com `QImageReader` e `QPixmap`, e
