@@ -5,7 +5,7 @@
 
 ## Visão do produto
 
-O BelialTimer está evoluindo de um timer exclusivo do Belial para uma **Central de DGs** de Digimon Masters Online. O painel principal é um menu com aparência fixa por enquanto. O jogador prepara as preferências antes de entrar na DG; cada DG poderá ter sua própria tela, mecânicas e timer, com preferências gerais compartilhadas.
+O BelialTimer está evoluindo de um timer exclusivo do Belial para uma **Central de DGs** de Digimon Masters Online. O painel principal é um launcher com identidade fixa e iluminação temática da DG selecionada, baseado no mockup aprovado pelo usuário em 20/12/2026. O jogador prepara as preferências antes de entrar na DG; cada DG poderá ter sua própria tela, mecânicas e timer, com preferências gerais compartilhadas.
 
 **Decisões confirmadas**
 - **Pesadelo e Belial são a mesma DG**: não criar cartões duplicados.
@@ -24,8 +24,10 @@ O BelialTimer está evoluindo de um timer exclusivo do Belial para uma **Central
 - [x] Central de DGs com seis cartões, busca por nome/sigla/NPC e filtros de dificuldade.
 - [x] Pesadelo abre o timer existente do Belial no modo compacto.
 - [x] Retorno do timer à Central via X/CENTRAL.
-- [x] Botão Configurações na barra lateral da Central.
-- [x] Redesign da Central: cabeçalho compacto, grid adaptável de duas ou três colunas, banners em destaque e módulos disponíveis primeiro.
+- [x] Botão Configurações no cabeçalho da Central; atalho contextual do Pesadelo.
+- [x] Redesign cinematográfico da Central conforme referência aprovada: destaque dinâmico, painel contextual, títulos sobre os banners, acentos por DG e grid adaptável de duas, três ou seis colunas.
+- [x] Favoritos persistidos via QSettings, independentes do JSON do timer; filtro de favoritos e estados vazios.
+- [x] Seleção por mouse/teclado sem iniciar a DG automaticamente; ação principal abre o timer, guia ou acesso correspondente.
 - [x] Editor reorganizado em **Geral**, **Belial** e **Mecânicas**, mantendo os valores e o esquema de configuração existentes.
 - [x] Redesign do compacto: arte em área própria sem sobrepor contador/controles, contador ampliado e paleta compartilhada com a Central. Aguardando validação no Windows.
 - [x] Paleta atualizada para a Neverland e janela normal legada, preservando respectivas artes, geometrias e comportamento.
@@ -86,7 +88,7 @@ O BelialTimer está evoluindo de um timer exclusivo do Belial para uma **Central
 
 ## Registro de validação
 
-Em 20/12/2026, o redesign passou por 115 testes automatizados no Linux com Python 3.12 e PySide6 6.12.1, Qt offscreen, usando simuladores locais apenas para as APIs Windows (`winsound` e `ctypes.WinDLL`). Capturas dos widgets foram conferidas no ambiente Qt. Essa execução não comprova o comportamento das APIs nativas nem substitui teste visual em Windows; os itens P0 de persistência e troca de arte na máquina do usuário permanecem pendentes.
+Em 20/12/2026, o redesign cinematográfico passou por 118 testes automatizados no Linux com Python 3.12 e PySide6 6.12.1, Qt offscreen, usando simuladores locais apenas para as APIs Windows (`winsound` e `ctypes.WinDLL`). Capturas da Central (incluindo diferentes DGs, favoritos e tamanhos de janela) e dos demais widgets foram conferidas no ambiente Qt. Essa execução não comprova o comportamento das APIs nativas nem substitui teste visual em Windows; os itens P0 de persistência e troca de arte na máquina do usuário permanecem pendentes.
 
 Após recuperar o painel da Terra do Nunca, os 110 testes passaram no Windows.
 A validação inclui clique no cartão, detalhes, retorno à Central e reabertura.

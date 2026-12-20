@@ -2,11 +2,12 @@
 
 ## Em desenvolvimento
 
-- Nova identidade escura com dourado: Central adaptável com três colunas em janelas largas, atalhos para timer e guia em destaque.
+- Central cinematográfica baseada no mockup aprovado: destaque da DG selecionada, painel de acesso, seis cartões com textos sobre as artes, iluminação temática, busca e filtros.
+- Favoritos persistentes no dispositivo; seleção por clique ou teclado e ação principal contextual. Grade adaptável de duas, três ou seis colunas.
 - Timer compacto com arte em área própria, contador e controles redesenhados, preservando a resolução e o motor.
 - Preferências separadas em Geral, Belial e Mecânicas, com prévias e ações de salvar/cancelar.
 - Guia Neverland e janela normal legada receberam a paleta atualizada.
-- 115 testes passaram em Linux/Qt offscreen com APIs Windows simuladas; teste nativo no Windows pendente.
+- 118 testes passaram em Linux/Qt offscreen com APIs Windows simuladas; teste nativo no Windows pendente.
 
 - A barra lateral da Central se adapta ao botão **Configurações**. Os cartões
   indicam se abrem um timer, um guia ou as informações de acesso.

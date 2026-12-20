@@ -68,3 +68,35 @@ QSlider::sub-page:horizontal { background: #E9BC82; border-radius: 2px; }
 QSlider::handle:horizontal { width: 15px; background: #F4D5AB; border-radius: 7px; margin: -5px 0; }
 QPushButton:checked { border-color: #E9BC82; color: #E9BC82; }
 """
+
+# Polimento exclusivo da Central; não altera as preferências dos timers.
+CENTRAL_QSS = """
+QFrame#topBar { background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #151923, stop:0.70 #181B29, stop:1 #211C2F); border-bottom: 1px solid #354056; }
+QLabel#launcherMark { color: #F2C17B; font-size: 33px; font-style: italic; font-weight: 900; padding: 0 7px; }
+QLabel#brand { font-size: 20px; font-weight: 700; padding-right: 12px; }
+QPushButton#centralNav { background: transparent; border-color: transparent; padding: 10px 15px; font-size: 14px; }
+QPushButton#centralNav:checked { color: #F4C57C; background: #302C2D; border-color: #987648; }
+QPushButton#centralNav:hover:!checked { background: #252D3D; }
+QLabel#launcherHeading { color: #F3F5F9; font-size: 32px; font-weight: 800; background: transparent; }
+QLabel#galleryHeading { color: #F3F5F9; font-size: 24px; font-weight: 700; background: transparent; }
+QLineEdit#search { min-height: 20px; padding: 9px 12px; background: #191D2A; }
+QPushButton#filter { min-height: 20px; padding: 8px 12px; background: #191D2A; }
+QPushButton#filter:checked { background: #E9BC82; color: #211A12; }
+QLabel#heroCode { font-size: 17px; font-weight: 800; background: transparent; }
+QLabel#heroTitle { font-size: 42px; font-weight: 800; color: #FFFFFF; background: transparent; }
+QLabel#heroDescription { font-size: 17px; color: #DCE2F1; background: transparent; }
+QPushButton#heroAction { min-width: 145px; min-height: 27px; background: qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #F7D397,stop:1 #C68C44); color: #211A12; border: 1px solid #F4C57C; border-radius: 9px; font-size: 17px; font-weight: 700; padding: 9px 17px; }
+QPushButton#heroAction:hover { background: #F7D397; }
+QPushButton#favoriteStar { color: #F4C57C; background: #2A2334; border: 1px solid #987648; font-size: 27px; padding: 0; }
+QPushButton#favoriteStar:hover { background: #3D3146; }
+QFrame#heroInfo { background: #191D2A; border: 1px solid #354056; border-radius: 14px; }
+QLabel#infoLabel { color: #E9BC82; font-size: 14px; font-weight: 600; }
+QLabel#infoValue { color: #F3F5F9; font-size: 14px; }
+QLabel#difficultyChip { color: #DCE2F1; background: #202636; border: 1px solid #43516B; border-radius: 7px; padding: 6px 8px; font-size: 12px; }
+QLabel#cinematicTitle { color: #FFFFFF; font-size: 18px; font-weight: 700; background: transparent; }
+QLabel#cinematicKind { color: #DCE2F1; font-size: 14px; background: transparent; }
+QLabel#cardCode { font-size: 12px; }
+QPushButton#cardSelector { background: transparent; border: 2px solid transparent; border-radius: 13px; padding: 0; }
+QPushButton#cardSelector:hover { background: transparent; border: 2px solid rgba(244,197,124,150); }
+QPushButton#cardSelector:focus { background: transparent; border: 2px solid #F4C57C; }
+"""

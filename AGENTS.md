@@ -8,7 +8,7 @@ Aplicativo Python 3.12 / PySide6 para Digimon Masters Online. O projeto evolui d
 
 ## Decisões de produto — não contrariar sem autorização
 1. **Belial = Pesadelo**, uma única DG, identificador `pesadelo` no catálogo.
-2. O painel principal é um menu e tem visual fixo por enquanto.
+2. O painel principal é um menu no estilo launcher aprovado em 20/12/2026: destaque da DG selecionada, painel de acesso, galeria adaptável e favoritos. A iluminação acompanha a DG, mas não as preferências globais de opacidade.
 3. Jogadores ajustam as preferências **antes** de iniciar a DG.
 4. Preferências globais de fundo, letras e alertas devem se aplicar aos módulos/timers de DG, incluindo compacto, e não alterar o estilo da Central.
 5. Mecânicas e sequência de teste/real do Belial são específicas dessa DG.
@@ -19,12 +19,12 @@ Aplicativo Python 3.12 / PySide6 para Digimon Masters Online. O projeto evolui d
 
 ## Mapa do código
 - `main.py`: inicia QApplication, Central e integração de navegação/retorno ao timer.
-- `app/dungeon_dashboard.py`: painel, busca, filtros, cartões e sinais.
+- `app/dungeon_dashboard.py`: painel, destaque, busca, filtros, favoritos, cartões e sinais.
 - `app/dungeon_catalog.py`: catálogo de DGs e metadados.
 - `app/main_window.py`: motor/estado do Belial, configurações, integração com compacto e janela normal legada.
 - `app/widgets/compact_window.py`: UI compacta e arte do personagem.
 - `app/widgets/header_widget.py`: `HeaderArtWidget`, caminhos das imagens e cabeçalho legado.
-- `app/widgets/settings_dialog.py`: editor atual; abas Geral e Belial.
+- `app/widgets/settings_dialog.py`: editor atual; abas Geral, Belial e Mecânicas.
 - `app/config_manager.py`: defaults, validação, carregamento e salvamento das preferências.
 - `app/profile_manager.py`: perfil e validação das mecânicas.
 - `app/design_system/`: tokens e temas.
