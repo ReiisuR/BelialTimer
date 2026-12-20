@@ -71,7 +71,7 @@ class WindowOpacityTests(unittest.TestCase):
             0.92
         )
         self.assertIn(
-            "rgba(16, 16, 16, 0.65)",
+            "rgba(16, 19, 28, 0.65)",
             self.window.compact_widget.content_panel.styleSheet()
         )
 
@@ -231,7 +231,7 @@ class WindowOpacityTests(unittest.TestCase):
             self.window.compact_widget.close_button
         ):
             self.assertIsNone(button.graphicsEffect())
-            self.assertIn("#35171b", button.styleSheet())
+            self.assertIn("#252E40" if button is not self.window.compact_start_button else "#E9BC82", button.styleSheet())
 
     def test_compact_character_opacity_tracks_background_opacity(self):
         self.window.apply_display_opacities(42, 100, False)
@@ -241,8 +241,8 @@ class WindowOpacityTests(unittest.TestCase):
             0.42
         )
         panel_style = self.window.compact_widget.content_panel.styleSheet()
-        self.assertIn("background: rgba(16, 16, 16, 0.42)", panel_style)
-        self.assertIn("border: 1px solid rgba(135, 64, 74, 0.42)", panel_style)
+        self.assertIn("background: rgba(16, 19, 28, 0.42)", panel_style)
+        self.assertIn("border: 1px solid rgba(100, 83, 65, 0.42)", panel_style)
 
     def test_compact_mode_opens_at_normal_window_position(self):
         self.window.move(240, 180)

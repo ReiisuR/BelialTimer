@@ -62,6 +62,8 @@ class CompactWindow(QWidget):
             raise ValueError("Arte compacta desconhecida: {}".format(art_name))
         self.character_art.set_image_path(paths[art_name])
         self.character_art.set_mirrored_horizontally(art_name == "deitada")
+        self.character_art.update()
+        self.content_panel.raise_()
 
     def set_background_opacity(self, opacity):
 
@@ -69,9 +71,9 @@ class CompactWindow(QWidget):
         alpha = opacity / 100
         self.content_panel.setStyleSheet("""
             QWidget#compactPanel {{
-                background: rgba(16, 16, 16, {alpha:.2f});
-                border: 1px solid rgba(135, 64, 74, {alpha:.2f});
-                border-radius: 8px;
+                background: rgba(16, 19, 28, {alpha:.2f});
+                border: 1px solid rgba(100, 83, 65, {alpha:.2f});
+                border-radius: 14px;
             }}
         """.format(alpha=alpha))
         self.character_art.set_background_opacity(alpha)
@@ -83,79 +85,39 @@ class CompactWindow(QWidget):
         close_callback
     ):
 
+        # A arte tem uma área exclusiva: não cobre o cronômetro nem os botões.
+        self.character_art = HeaderArtWidget(self, image_path=BELIAL_ELBOW_ART)
+        self.character_art.setGeometry(12, 0, self.width() - 24, 126)
         self.content_panel = QWidget(self)
         self.content_panel.setObjectName("compactPanel")
-        self.content_panel.setGeometry(
-            8,
-            148,
-            self.width() - 16,
-            self.height() - 156
-        )
-
-        self.character_art = HeaderArtWidget(
-            self,
-            fit_to_height=True,
-            image_path=BELIAL_ELBOW_ART
-        )
-        self.character_art.setGeometry(35, -18, 310, 225)
+        self.content_panel.setGeometry(8, 126, self.width() - 16, self.height() - 134)
 
         layout = QVBoxLayout(self.content_panel)
-        layout.setContentsMargins(14, 10, 14, 8)
+        layout.setContentsMargins(14, 10, 14, 10)
         layout.setSpacing(4)
-
-        title = QLabel("BELIAL")
+        title = QLabel("PESADELO · BELIAL")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        title.setStyleSheet("""
-            QLabel {
-                color: #eeeeee;
-                background: transparent;
-            }
-        """)
-        title.setFont(QFont("Arial", 11, QFont.Weight.Bold))
+        title.setStyleSheet("color: #E9BC82; background: transparent;")
+        title.setFont(QFont("Segoe UI", 10, QFont.Weight.Bold))
 
+        secondary = """
+            QPushButton { color: #F3F5F9; background: #252E40; border: 1px solid #43516B; border-radius: 6px; padding: 0 5px; font-weight: 600; }
+            QPushButton:hover { background: #34415A; border-color: #E9BC82; }
+            QPushButton:focus { border-color: #E9BC82; }
+        """
         self.close_button = QPushButton("X", self.content_panel)
-        self.close_button.setFixedSize(22, 20)
-        self.close_button.setToolTip("Fechar o Belial Timer.")
-        self.close_button.setStyleSheet("""
-            QPushButton {
-                color: #f1e6e7;
-                background: #35171b;
-                border: 1px solid #87404a;
-                border-radius: 3px;
-                padding: 0;
-            }
-
-            QPushButton:hover {
-                color: #ffffff;
-                background: #6b2027;
-                border: 1px solid #e1848c;
-            }
-        """)
+        self.close_button.setFixedSize(26, 26)
+        self.close_button.setToolTip("Fechar o timer.")
+        self.close_button.setStyleSheet(secondary)
         self.close_button.clicked.connect(close_callback)
-
         self.restore_button = QPushButton("NORMAL", self.content_panel)
-        self.restore_button.setFixedSize(66, 22)
+        self.restore_button.setFixedSize(72, 26)
         self.restore_button.setToolTip("Voltar à janela principal.")
-        self.restore_button.setStyleSheet("""
-            QPushButton {
-                color: #f1e6e7;
-                background: #35171b;
-                border: 1px solid #87404a;
-                border-radius: 3px;
-                padding: 0 3px;
-            }
-
-            QPushButton:hover {
-                color: #ffffff;
-                background: #542027;
-                border: 1px solid #c35a66;
-            }
-        """)
+        self.restore_button.setStyleSheet(secondary)
         self.restore_button.clicked.connect(restore_callback)
-
         header = QGridLayout()
         header.setContentsMargins(0, 0, 0, 0)
-        header.setHorizontalSpacing(0)
+        header.setHorizontalSpacing(4)
         header.setColumnMinimumWidth(0, self.restore_button.width())
         header.setColumnMinimumWidth(2, self.restore_button.width())
         header.setColumnStretch(1, 1)
@@ -163,79 +125,43 @@ class CompactWindow(QWidget):
         header.addWidget(title, 0, 1, Qt.AlignmentFlag.AlignCenter)
         header.addWidget(self.close_button, 0, 2, Qt.AlignmentFlag.AlignRight)
 
-        self.mechanic_label = QLabel("AGUARDANDO...")
-        self.mechanic_label.setParent(self.content_panel)
+        self.mechanic_label = QLabel("AGUARDANDO...", self.content_panel)
         self.mechanic_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.mechanic_label.setFixedHeight(22)
-        self.mechanic_label.setStyleSheet("""
-            QLabel {
-                color: #aaaaaa;
-                background: transparent;
-            }
-        """)
-        self.mechanic_label.setFont(QFont("Arial", 11, QFont.Weight.Bold))
-
+        self.mechanic_label.setFixedHeight(24)
+        self.mechanic_label.setStyleSheet("color: #F3F5F9; background: transparent;")
+        self.mechanic_label.setFont(QFont("Segoe UI", 11, QFont.Weight.Bold))
         self.countdown_label = QLabel("--", self.content_panel)
         self.countdown_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.countdown_label.setFixedHeight(48)
-        self.countdown_label.setStyleSheet("""
-            QLabel {
-                color: #ffffff;
-                background: transparent;
-            }
-        """)
-        compact_font = QFont("Consolas", 36)
-        compact_font.setBold(True)
-        self.countdown_label.setFont(compact_font)
+        self.countdown_label.setFixedHeight(62)
+        self.countdown_label.setStyleSheet("color: #ffffff; background: transparent;")
+        self.countdown_label.setFont(QFont("Consolas", 36, QFont.Weight.Bold))
 
         self.start_button = QPushButton("INICIAR TIMER", self.content_panel)
-        self.start_button.setFixedHeight(25)
+        self.start_button.setFixedHeight(30)
         self.start_button.setStyleSheet("""
-            QPushButton {
-                color: #f1e6e7;
-                background: #35171b;
-                border: 1px solid #87404a;
-                border-radius: 3px;
-                padding: 0 8px;
-            }
-
-            QPushButton:hover {
-                color: #ffffff;
-                background: #542027;
-                border-color: #c35a66;
-            }
-
-            QPushButton:disabled {
-                color: #a8787d;
-                background: #241619;
-                border: 1px solid #533037;
-            }
+            QPushButton { color: #211A12; background: #E9BC82; border: 1px solid #E9BC82; border-radius: 7px; padding: 0 8px; font-weight: 700; }
+            QPushButton:hover { background: #F4D5AB; }
+            QPushButton:focus { border-color: #FFFFFF; }
+            QPushButton:disabled { color: #ACB7CB; background: #252E40; border-color: #43516B; }
         """)
         self.start_button.clicked.connect(start_callback)
-
         self.next_label = QLabel("PRÓXIMA: --", self.content_panel)
         self.next_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.next_label.setFixedHeight(18)
-        self.next_label.setStyleSheet("""
-            QLabel {
-                color: #777777;
-                background: transparent;
-            }
-        """)
-        self.next_label.setFont(QFont("Arial", 9, QFont.Weight.Bold))
+        self.next_label.setFixedHeight(19)
+        self.next_label.setStyleSheet("color: #ACB7CB; background: transparent;")
+        self.next_label.setFont(QFont("Segoe UI", 9, QFont.Weight.DemiBold))
 
-        layout.addLayout(header)
-        layout.addWidget(self.mechanic_label)
-        layout.addWidget(self.countdown_label)
-        layout.addWidget(self.start_button)
-        layout.addWidget(self.next_label)
-        layout.addStretch(1)
         divider = QFrame(self.content_panel)
         divider.setFixedHeight(1)
-        divider.setStyleSheet("background: #4a252b; border: none;")
-        layout.insertWidget(1, divider)
+        divider.setStyleSheet("background: #354056; border: none;")
+        layout.addLayout(header)
+        layout.addWidget(divider)
+        layout.addWidget(self.mechanic_label)
+        layout.addWidget(self.countdown_label)
+        layout.addWidget(self.next_label)
+        layout.addWidget(self.start_button)
         self.set_background_opacity(100)
-        self.character_art.raise_()
+        self.content_panel.raise_()
 
     def eventFilter(
         self,

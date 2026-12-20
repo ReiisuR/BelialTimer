@@ -1,13 +1,16 @@
 from copy import deepcopy
 
 from PySide6.QtCore import QSignalBlocker, Qt
-from PySide6.QtGui import QPainter, QPixmap
+from PySide6.QtGui import QPainter, QPixmap, QTransform
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
     QDialog,
     QDialogButtonBox,
     QFormLayout,
+    QFrame,
+    QHeaderView,
+    QScrollArea,
     QHBoxLayout,
     QLabel,
     QLineEdit,
@@ -21,6 +24,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..events import REAL_EVENTS
+from ..design_system.tokens import SETTINGS_QSS
 from .header_widget import BELIAL_ART_OPTIONS, BELIAL_ELBOW_ART
 from ..profile_manager import (
     clone_default_profile,
@@ -50,98 +54,15 @@ class SettingsDialog(QDialog):
             parent
         )
 
-        self.setWindowTitle(
-            "CONFIGURAÇÕES"
-        )
+        self.setWindowTitle("Belial Timer | Configurações")
 
         self.setFixedSize(
             760,
             650
         )
 
-        self.setStyleSheet("""
-            QDialog {
-                color: #dddddd;
-                background: #101010;
-            }
-
-            QLabel {
-                color: #aaaaaa;
-            }
-
-            QCheckBox, QComboBox, QLineEdit, QTableWidget {
-                color: #dddddd;
-                background: #171717;
-                border: 1px solid #303030;
-                border-radius: 3px;
-                padding: 4px;
-            }
-
-            QTableWidget {
-                gridline-color: #303030;
-            }
-
-            QHeaderView::section {
-                color: #aaaaaa;
-                background: #151515;
-                border: 1px solid #303030;
-                padding: 5px;
-            }
-
-            QComboBox QAbstractItemView {
-                color: #dddddd;
-                background: #171717;
-                selection-background-color: #6b2027;
-            }
-
-            QPushButton {
-                color: #dddddd;
-                background: #171717;
-                border: 1px solid #303030;
-                border-radius: 3px;
-                padding: 6px 12px;
-            }
-
-            QPushButton:hover {
-                border-color: #6b2027;
-            }
-
-            QSlider::groove:horizontal {
-                height: 4px;
-                background: #303030;
-                border-radius: 2px;
-            }
-
-            QSlider::sub-page:horizontal {
-                background: #6b2027;
-                border-radius: 2px;
-            }
-
-            QSlider::handle:horizontal {
-                width: 14px;
-                margin: -5px 0;
-                background: #c94450;
-                border: 1px solid #e28b91;
-                border-radius: 7px;
-            }
-
-            QTabWidget::pane {
-                border: 1px solid #303030;
-            }
-
-            QTabBar::tab {
-                color: #aaaaaa;
-                background: #151515;
-                padding: 7px 14px;
-            }
-
-            QTabBar::tab:selected {
-                color: #eeeeee;
-                background: #202020;
-                border-bottom: 2px solid #6b2027;
-            }
-
-        """)
+        self.setObjectName("settingsDialog")
+        self.setStyleSheet(SETTINGS_QSS)
 
         self.profile = deepcopy(
             profile
@@ -151,27 +72,18 @@ class SettingsDialog(QDialog):
         self.custom_profile = None
 
         root = QVBoxLayout(self)
-        root.setContentsMargins(14, 14, 14, 12)
-        root.setSpacing(10)
+        root.setContentsMargins(22, 20, 22, 16)
+        root.setSpacing(12)
+        heading = QLabel("Configurações")
+        heading.setObjectName("heading")
+        root.addWidget(heading)
 
         self.tabs = QTabWidget()
-        self.tabs.addTab(
-            self._build_general_page(
-                sound_enabled,
-                visual_alerts_enabled,
-                test_mode,
-                background_opacity,
-                text_opacity,
-                opacities_linked,
-                header_art,
-                compact_art
-            ),
-            "Geral"
-        )
-        self.tabs.addTab(
-            self._build_mechanics_page(),
-            "Belial"
-        )
+        self.tabs.addTab(self._build_general_page(
+            sound_enabled, visual_alerts_enabled, background_opacity,
+            text_opacity, opacities_linked), "Geral")
+        self.tabs.addTab(self._build_belial_page(test_mode, header_art, compact_art), "Belial")
+        self.tabs.addTab(self._build_mechanics_page(), "Mecânicas")
         root.addWidget(self.tabs, 1)
 
         self.validation_label = QLabel()
@@ -188,6 +100,8 @@ class SettingsDialog(QDialog):
             self.restore_profile_defaults
         )
         footer.addWidget(self.restore_defaults_button)
+        self.restore_defaults_button.setVisible(False)
+        self.tabs.currentChanged.connect(lambda index: self.restore_defaults_button.setVisible(index == 2))
         footer.addStretch(1)
 
         self.button_box = QDialogButtonBox(
@@ -195,26 +109,50 @@ class SettingsDialog(QDialog):
             |
             QDialogButtonBox.StandardButton.Cancel
         )
+        self.button_box.button(QDialogButtonBox.StandardButton.Ok).setText("Salvar")
+        self.button_box.button(QDialogButtonBox.StandardButton.Ok).setObjectName("saveSettings")
+        self.button_box.button(QDialogButtonBox.StandardButton.Cancel).setText("Cancelar")
         self.button_box.accepted.connect(self.accept)
         self.button_box.rejected.connect(self.reject)
         footer.addWidget(self.button_box)
         root.addLayout(footer)
 
-    def _build_general_page(
-        self,
-        sound_enabled,
-        visual_alerts_enabled,
-        test_mode,
-        background_opacity,
-        text_opacity,
-        opacities_linked,
-        header_art,
-        compact_art
-    ):
+    @staticmethod
+    def _section(layout, title):
+        frame = QFrame()
+        frame.setObjectName("settingsSection")
+        box = QVBoxLayout(frame)
+        box.setContentsMargins(14, 10, 14, 12)
+        heading = QLabel(title)
+        heading.setObjectName("sectionHeading")
+        box.addWidget(heading)
+        fields = QFormLayout()
+        fields.setHorizontalSpacing(16)
+        fields.setVerticalSpacing(8)
+        box.addLayout(fields)
+        layout.addWidget(frame)
+        return fields
 
+    @staticmethod
+    def _page():
         page = QWidget()
-        layout = QVBoxLayout(page)
-        form = QFormLayout()
+        root = QVBoxLayout(page)
+        root.setContentsMargins(10, 10, 10, 10)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        content = QWidget()
+        scroll.setWidget(content)
+        root.addWidget(scroll)
+        layout = QVBoxLayout(content)
+        layout.setContentsMargins(10, 6, 10, 10)
+        layout.setSpacing(12)
+        return page, layout
+
+    def _build_general_page(self, sound_enabled, visual_alerts_enabled,
+                            background_opacity, text_opacity, opacities_linked):
+        page, layout = self._page()
+        form = self._section(layout, "Alertas")
 
         self.sound_checkbox = QCheckBox(
             "Ativar alertas sonoros"
@@ -231,65 +169,7 @@ class SettingsDialog(QDialog):
         form.addRow(self.sound_checkbox)
         form.addRow(self.visual_alerts_checkbox)
 
-        self.event_mode_combo = QComboBox()
-        self.event_mode_combo.addItem(
-            "Sequência de teste",
-            True
-        )
-        self.event_mode_combo.addItem(
-            "Sequência real do Belial",
-            False
-        )
-        self.event_mode_combo.setCurrentIndex(
-            0 if test_mode else 1
-        )
-        form.addRow("Eventos do Belial:", self.event_mode_combo)
-
-        self.header_art_combo = QComboBox()
-        self.header_art_combo.addItem("Belial sentada", "sentada")
-        self.header_art_combo.addItem("Belial deitada", "deitada")
-        self.header_art_combo.setCurrentIndex(
-            0 if header_art == "sentada" else 1
-        )
-        self.header_art_preview = QLabel()
-        self.header_art_preview.setFixedSize(240, 140)
-        self.header_art_preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.header_art_preview.setStyleSheet(
-            "background: #171717; border: 1px solid #303030; border-radius: 4px;"
-        )
-        self.header_art_combo.currentIndexChanged.connect(
-            self._update_header_art_preview
-        )
-        art_row = QHBoxLayout()
-        art_row.addWidget(self.header_art_combo)
-        art_row.addWidget(self.header_art_preview)
-        art_row.addStretch(1)
-        form.addRow("Imagem da Belial (modo normal):", art_row)
-        self._update_header_art_preview()
-
-        self.compact_art_combo = QComboBox()
-        self.compact_art_combo.addItem("Belial fixa (cotovelo)", "cotovelo")
-        self.compact_art_combo.addItem("Belial sentada", "sentada")
-        self.compact_art_combo.addItem("Belial deitada", "deitada")
-        self.compact_art_combo.setCurrentIndex(
-            max(0, self.compact_art_combo.findData(compact_art))
-        )
-        self.compact_art_preview = QLabel()
-        self.compact_art_preview.setFixedSize(150, 105)
-        self.compact_art_preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.compact_art_preview.setStyleSheet(
-            "background: #171717; border: 1px solid #303030; border-radius: 4px;"
-        )
-        compact_row = QHBoxLayout()
-        compact_row.addWidget(self.compact_art_combo)
-        compact_row.addWidget(self.compact_art_preview)
-        compact_row.addStretch(1)
-        form.addRow("Imagem do timer compacto:", compact_row)
-        self.compact_art_combo.currentIndexChanged.connect(
-            self._update_compact_art_preview
-        )
-        self._update_compact_art_preview()
-
+        form = self._section(layout, "Transparência das DGs")
         self.background_opacity_slider = QSlider(
             Qt.Orientation.Horizontal
         )
@@ -344,7 +224,6 @@ class SettingsDialog(QDialog):
         )
         opacity_note.setWordWrap(True)
         form.addRow(opacity_note)
-        layout.addLayout(form)
 
         note = QLabel(
             "As preferências e o perfil personalizado são salvos "
@@ -355,6 +234,69 @@ class SettingsDialog(QDialog):
         layout.addStretch(1)
         return page
 
+    def _build_belial_page(self, test_mode, header_art, compact_art):
+        page, layout = self._page()
+        form = self._section(layout, "Belial · Timer e arte")
+        self.event_mode_combo = QComboBox()
+        self.event_mode_combo.addItem(
+            "Sequência de teste",
+            True
+        )
+        self.event_mode_combo.addItem(
+            "Sequência real do Belial",
+            False
+        )
+        self.event_mode_combo.setCurrentIndex(
+            0 if test_mode else 1
+        )
+        form.addRow("Eventos do Belial:", self.event_mode_combo)
+
+        self.header_art_combo = QComboBox()
+        self.header_art_combo.setMinimumWidth(175)
+        self.header_art_combo.addItem("Belial sentada", "sentada")
+        self.header_art_combo.addItem("Belial deitada", "deitada")
+        self.header_art_combo.setCurrentIndex(
+            0 if header_art == "sentada" else 1
+        )
+        self.header_art_preview = QLabel()
+        self.header_art_preview.setFixedSize(150, 92)
+        self.header_art_preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.header_art_preview.setObjectName("artPreview")
+        self.header_art_combo.currentIndexChanged.connect(
+            self._update_header_art_preview
+        )
+        art_row = QHBoxLayout()
+        art_row.addWidget(self.header_art_combo)
+        art_row.addWidget(self.header_art_preview)
+        art_row.addStretch(1)
+        form.addRow("Arte · normal legado:", art_row)
+        self._update_header_art_preview()
+
+        self.compact_art_combo = QComboBox()
+        self.compact_art_combo.setMinimumWidth(175)
+        self.compact_art_combo.addItem("Belial fixa (cotovelo)", "cotovelo")
+        self.compact_art_combo.addItem("Belial sentada", "sentada")
+        self.compact_art_combo.addItem("Belial deitada", "deitada")
+        self.compact_art_combo.setCurrentIndex(
+            max(0, self.compact_art_combo.findData(compact_art))
+        )
+        self.compact_art_preview = QLabel()
+        self.compact_art_preview.setFixedSize(150, 92)
+        self.compact_art_preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.compact_art_preview.setObjectName("artPreview")
+        compact_row = QHBoxLayout()
+        compact_row.addWidget(self.compact_art_combo)
+        compact_row.addWidget(self.compact_art_preview)
+        compact_row.addStretch(1)
+        form.addRow("Arte · timer compacto:", compact_row)
+        self.compact_art_combo.currentIndexChanged.connect(
+            self._update_compact_art_preview
+        )
+        self._update_compact_art_preview()
+
+        layout.addStretch(1)
+        return page
+
     def _update_compact_art_preview(self):
         paths = {**BELIAL_ART_OPTIONS, "cotovelo": BELIAL_ELBOW_ART}
         image_path = paths[self.compact_art_combo.currentData()]
@@ -362,6 +304,8 @@ class SettingsDialog(QDialog):
         if pixmap.isNull():
             self.compact_art_preview.setText("Imagem indisponível")
             return
+        if self.compact_art_combo.currentData() == "deitada":
+            pixmap = pixmap.transformed(QTransform().scale(-1, 1))
         self.compact_art_preview.setPixmap(
             pixmap.scaled(
                 self.compact_art_preview.size(),
@@ -472,8 +416,9 @@ class SettingsDialog(QDialog):
         ])
         self.mechanics_table.verticalHeader().hide()
         self.mechanics_table.setAlternatingRowColors(True)
+        self.mechanics_table.verticalHeader().setDefaultSectionSize(36)
         self.mechanics_table.setColumnWidth(0, 45)
-        self.mechanics_table.setColumnWidth(1, 330)
+        self.mechanics_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
         self.mechanics_table.setColumnWidth(2, 150)
 
         for row, mechanic in enumerate(self.profile["mechanics"]):
@@ -509,13 +454,11 @@ class SettingsDialog(QDialog):
     def restore_profile_defaults(self):
 
         self.profile = clone_default_profile()
-        self.tabs.removeTab(1)
-        self.tabs.insertTab(
-            1,
-            self._build_mechanics_page(),
-            "Mecânicas"
-        )
-        self.tabs.setCurrentIndex(0)
+        previous = self.tabs.widget(2)
+        self.tabs.removeTab(2)
+        previous.deleteLater()
+        self.tabs.insertTab(2, self._build_mechanics_page(), "Mecânicas")
+        self.tabs.setCurrentIndex(2)
 
     def _read_profile(self):
 

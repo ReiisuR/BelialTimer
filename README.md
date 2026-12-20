@@ -20,7 +20,7 @@ Um timer para ajudar a acompanhar as mecânicas da luta contra Belial, com conta
 
 ## Central de DGs
 
-O aplicativo inicia no **painel de DGs**. Selecione **Pesadelo > Abrir Timer** para abrir a janela compacta com a contagem e os alertas. O painel apresenta seis cartões temáticos para Imperador Digimon, Base do Imperador, Pesadelo (Belial), Destruição e Regeneração, DarkWeb e Terra do Nunca. Há pesquisa por nome, sigla ou NPC e filtros por dificuldade. Em Terra do Nunca, **Abrir guia** abre o guia de mecânicas por HP, com resumo, detalhes e dicas. Nas outras DGs sem timer, **Ver acesso** exibe o NPC, o local e as dificuldades cadastradas.
+O aplicativo inicia no **painel de DGs**. Selecione **Pesadelo > Abrir Timer** para abrir a janela compacta com a contagem e os alertas. A Central tem tema escuro com destaque dourado, pesquisa e filtros na mesma barra e grade adaptável. Os módulos disponíveis aparecem primeiro. O painel apresenta seis cartões temáticos para Imperador Digimon, Base do Imperador, Pesadelo (Belial), Destruição e Regeneração, DarkWeb e Terra do Nunca. Há pesquisa por nome, sigla ou NPC e filtros por dificuldade. Em Terra do Nunca, **Abrir guia** abre o guia de mecânicas por HP, com resumo, detalhes e dicas. Nas outras DGs sem timer, **Ver acesso** exibe o NPC, o local e as dificuldades cadastradas.
 
 Nesta primeira etapa, a janela normal antiga ainda existe como visualização secundária do Belial; sua substituição completa pelo painel será feita em uma etapa posterior.
 
@@ -33,10 +33,10 @@ Na sequência real, o timer começa contando até a **Remoção dos Buffs**, que
 ## Do seu jeito
 
 - **Janela compacta por padrão:** a visualização compacta é a principal nas novas instalações. Ela pode ser arrastada; dê dois cliques nela para voltar à Central de DGs. O aplicativo lembra o último modo escolhido.
-- **Imagem da Belial:** escolha entre as artes sentada e deitada e veja uma prévia nas configurações.
+- **Imagem da Belial:** na aba Belial, escolha entre cotovelo, sentada e deitada para o compacto, com prévia e seleção separada para a janela normal legada.
 - **Avisos:** ligue ou desligue os bipes e os alertas visuais.
 - **Transparência:** ajuste o fundo e as letras. Você pode mudar cada um separadamente ou vinculá-los.
-- **Mecânicas:** escolha a sequência real ou a de teste e, se quiser, personalize os nomes e horários.
+- **Mecânicas:** escolha a sequência real ou a de teste na aba Belial e personalize nomes e horários na aba Mecânicas. A aba Geral reúne alertas e transparência das DGs.
 - **Posição das janelas:** o programa lembra onde você deixou cada modo. Se aquela área da tela não estiver mais disponível, ele traz a janela de volta para uma área visível.
 
 O botão **RESETAR** para a contagem e deixa o timer pronto para começar de novo. O atalho `Ctrl+Shift+O` restaura a opacidade do fundo e das letras para 100%.

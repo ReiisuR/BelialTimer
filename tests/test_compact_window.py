@@ -46,15 +46,15 @@ class CompactWindowTests(unittest.TestCase):
         self.assertEqual(self.window.close_button.text(), "X")
         self.assertFalse(self.window.character_art.pixmap.isNull())
         self.assertTrue(self.window.character_art.pixmap.hasAlphaChannel())
-        self.assertTrue(self.window.character_art.fit_to_height)
+        self.assertFalse(self.window.character_art.fit_to_height)
         self.assertEqual(
             os.path.basename(self.window.character_art.image_path),
             "belial_cotovelo.png"
         )
-        self.assertEqual(self.window.character_art.geometry(), QRect(35, -18, 310, 225))
+        self.assertEqual(self.window.character_art.geometry(), QRect(12, 0, 356, 126))
         self.assertEqual(
             self.window.content_panel.geometry(),
-            QRect(8, 148, 364, 174)
+            QRect(8, 126, 364, 196)
         )
         self.assertIs(self.window.start_button.parentWidget(), self.window.content_panel)
         self.assertEqual(
@@ -79,6 +79,23 @@ class CompactWindowTests(unittest.TestCase):
         self.assertFalse(self.window.character_art.mirror_horizontally)
         self.window.set_character_art("deitada")
         self.assertTrue(self.window.character_art.mirror_horizontally)
+
+    def test_rendered_art_changes_and_never_overlaps_controls(self):
+        self.window.show()
+        snapshots = []
+        for art in ("cotovelo", "sentada", "deitada"):
+            self.window.set_character_art(art)
+            self.application.processEvents()
+            snapshots.append(self.window.character_art.grab().toImage())
+            self.assertTrue(self.window.character_art.isVisible())
+            self.assertFalse(self.window.character_art.geometry().intersects(
+                self.window.content_panel.geometry()))
+        self.assertNotEqual(snapshots[0], snapshots[1])
+        self.assertNotEqual(snapshots[1], snapshots[2])
+        self.assertNotEqual(snapshots[0], snapshots[2])
+        for label in (self.window.mechanic_label, self.window.countdown_label,
+                      self.window.next_label, self.window.start_button):
+            self.assertTrue(self.window.content_panel.rect().contains(label.geometry()))
 
     def test_controls_call_their_callbacks(self):
         self.window.start_button.click()

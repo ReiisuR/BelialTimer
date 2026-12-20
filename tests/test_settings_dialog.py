@@ -34,10 +34,10 @@ class SettingsDialogTests(unittest.TestCase):
         self.assertTrue(
             any("salvos localmente" in note for note in notes)
         )
-        self.assertEqual(dialog.tabs.count(), 2)
+        self.assertEqual(dialog.tabs.count(), 3)
         self.assertEqual(
             [dialog.tabs.tabText(index) for index in range(dialog.tabs.count())],
-            ["Geral", "Belial"]
+            ["Geral", "Belial", "Mecânicas"]
         )
         self.assertEqual(dialog.mechanics_table.rowCount(), 20)
         self.assertEqual(dialog.background_opacity_slider.minimum(), 0)
@@ -55,6 +55,17 @@ class SettingsDialogTests(unittest.TestCase):
         )
 
         dialog.close()
+
+    def test_settings_sections_keep_their_own_controls(self):
+        dialog = SettingsDialog(True, True, False)
+        self.addCleanup(dialog.close)
+        self.assertTrue(dialog.tabs.widget(0).isAncestorOf(dialog.background_opacity_slider))
+        self.assertTrue(dialog.tabs.widget(1).isAncestorOf(dialog.compact_art_combo))
+        self.assertTrue(dialog.tabs.widget(2).isAncestorOf(dialog.mechanics_table))
+        dialog.compact_art_combo.setCurrentIndex(2)
+        dialog.restore_profile_defaults()
+        self.assertEqual(dialog.compact_art_combo.currentData(), "deitada")
+        self.assertEqual(dialog.tabs.tabText(dialog.tabs.currentIndex()), "Mecânicas")
 
     def test_linked_sliders_update_together(self):
         dialog = SettingsDialog(

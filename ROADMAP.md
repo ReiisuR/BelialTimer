@@ -1,6 +1,6 @@
 # Roadmap — BelialTimer
 
-> Estado de referência: 30/11/2026. Atualize este documento conforme as mudanças forem implementadas e testadas.
+> Estado de referência: 20/12/2026. Atualize este documento conforme as mudanças forem implementadas e testadas.
 > "Implementado" significa presente no código; não implica validação visual no Windows.
 
 ## Visão do produto
@@ -25,7 +25,10 @@ O BelialTimer está evoluindo de um timer exclusivo do Belial para uma **Central
 - [x] Pesadelo abre o timer existente do Belial no modo compacto.
 - [x] Retorno do timer à Central via X/CENTRAL.
 - [x] Botão Configurações na barra lateral da Central.
-- [x] Editor existente com abas **Geral** e **Belial** (antiga Mecânicas).
+- [x] Redesign da Central: cabeçalho compacto, grid adaptável de duas ou três colunas, banners em destaque e módulos disponíveis primeiro.
+- [x] Editor reorganizado em **Geral**, **Belial** e **Mecânicas**, mantendo os valores e o esquema de configuração existentes.
+- [x] Redesign do compacto: arte em área própria sem sobrepor contador/controles, contador ampliado e paleta compartilhada com a Central. Aguardando validação no Windows.
+- [x] Paleta atualizada para a Neverland e janela normal legada, preservando respectivas artes, geometrias e comportamento.
 - [x] Configuração persistente de `compact_art` com opções `cotovelo`, `sentada` e `deitada`.
 - [x] Pré-visualização da arte compacta no editor.
 - [x] Testes automatizados para catálogo, dashboard, configurações e compacto.
@@ -42,7 +45,7 @@ O BelialTimer está evoluindo de um timer exclusivo do Belial para uma **Central
 - [ ] Conferir `SettingsDialog.compact_art_combo` → `MainWindow.open_settings()` → `CompactWindow.set_character_art()` → `HeaderArtWidget`.
 - [ ] Verificar o posicionamento e o recorte de cada arte no compacto; preservar legibilidade do contador e dos botões.
 - [ ] Testar atualização após clicar OK, reabrir a DG e reiniciar o aplicativo.
-- [ ] Acrescentar testes de regressão que validem a seleção e o caminho da imagem.
+- [x] Acrescentar testes de regressão que validem seleção, caminho, mudança da imagem renderizada em Qt offscreen e ausência de sobreposição no compacto.
 - [ ] Evitar quebrar o retorno à Central ou o arraste do compacto.
 
 **Concluído quando:** as três artes aparecem corretamente no compacto, a escolha persiste e o usuário confirma o comportamento visual.
@@ -50,7 +53,7 @@ O BelialTimer está evoluindo de um timer exclusivo do Belial para uma **Central
 ### P1 — Configurações gerais e por DG
 - [ ] Separar claramente **preferências globais** (fundo, letras, som, alertas) das opções **Belial** (mecânicas, horários, teste).
 - [ ] Fazer preferências globais atuarem sobre as telas compactas e futuras telas de DG, sem modificar a aparência fixa da Central.
-- [ ] Melhorar a organização do editor para não expor opções da janela normal legada como se fossem do compacto.
+- [x] Melhorar a organização do editor: preferências globais na aba Geral, artes separadas e sequência na aba Belial, perfil na aba Mecânicas.
 - [ ] Decidir, com base em teste real, se a janela normal legada pode ser removida ou mantida como recurso secundário.
 - [ ] Garantir compatibilidade com `config.json` existente, incluindo migração de chaves quando necessário.
 
@@ -82,6 +85,8 @@ O BelialTimer está evoluindo de um timer exclusivo do Belial para uma **Central
 - [ ] Fazer validação manual em Windows e regressão automatizada.
 
 ## Registro de validação
+
+Em 20/12/2026, o redesign passou por 115 testes automatizados no Linux com Python 3.12 e PySide6 6.12.1, Qt offscreen, usando simuladores locais apenas para as APIs Windows (`winsound` e `ctypes.WinDLL`). Capturas dos widgets foram conferidas no ambiente Qt. Essa execução não comprova o comportamento das APIs nativas nem substitui teste visual em Windows; os itens P0 de persistência e troca de arte na máquina do usuário permanecem pendentes.
 
 Após recuperar o painel da Terra do Nunca, os 110 testes passaram no Windows.
 A validação inclui clique no cartão, detalhes, retorno à Central e reabertura.

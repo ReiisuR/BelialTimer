@@ -184,6 +184,25 @@ class DungeonDashboardTests(unittest.TestCase):
         self.assertEqual(scroll.horizontalScrollBar().maximum(), 0)
         self.assertGreater(scroll.verticalScrollBar().maximum(), 0)
 
+    def test_grid_reflows_without_recreating_cards(self):
+        dashboard = DungeonDashboard()
+        self.addCleanup(dashboard.close)
+        dashboard.resize(1160, 850)
+        dashboard.show()
+        self.application.processEvents()
+        self.assertEqual(dashboard._columns, 3)
+        initial = tuple(dashboard.cards)
+        self.assertEqual([card.dungeon["id"] for card in initial[:2]], ["pesadelo", "never"])
+        dashboard.resize(650, 470)
+        self.application.processEvents()
+        self.assertEqual(dashboard._columns, 2)
+        self.assertEqual(tuple(dashboard.cards), initial)
+        dashboard.search_input.setText("sem resultados")
+        self.assertEqual(dashboard.results_count.text(), "0 DGs")
+        self.assertEqual(dashboard.cards, [])
+        dashboard.search_input.clear()
+        self.assertEqual(len(dashboard.cards), 6)
+
     def test_dashboard_is_not_always_on_top(self):
         dashboard = DungeonDashboard()
         self.assertEqual(dashboard.windowTitle(), "BelialTimer | Central de DGs")
