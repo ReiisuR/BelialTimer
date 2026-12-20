@@ -119,9 +119,9 @@ class DungeonGuide(QDialog):
         self._style_template = """
             QDialog#dungeonGuide { background: transparent; }
             QWidget#guidePanel {
-                background: rgba(16, 16, 16, %d);
-                border: 1px solid #70cfe0;
-                border-radius: 8px;
+                background: rgba(16, 19, 28, %d);
+                border: 1px solid #6EAAC9;
+                border-radius: 12px;
             }
             QLabel { font-family: "Segoe UI"; font-size: 13px; color: rgba(238, 238, 238, %d); background: transparent; }
             QLabel#guideTitle {
@@ -129,29 +129,29 @@ class DungeonGuide(QDialog):
                 padding: 1px 0 3px 0;
             }
             QWidget#mechanicRow, QWidget#detailCard {
-                background: rgba(54, 64, 102, %d);
-                border: 1px solid #35466b;
-                border-radius: 5px;
+                background: rgba(51, 68, 91, %d);
+                border: 1px solid #354056;
+                border-radius: 7px;
             }
             QLabel#summaryText { font-size: 15px; font-weight: normal; }
-            QPushButton:hover { background: #30476b; border-color: #b5a1ff; }
-            QPushButton { border-radius: 5px; }
+            QPushButton:hover { background: #34415A; border-color: #B3E1F3; }
+            QPushButton { border-radius: 7px; }
             QLabel#mechanicTitle { color: rgba(157, 224, 244, %d); font-size: 15px; font-weight: bold; }
             QPushButton {
-                color: #eeeeee; background: #1c2b40;
-                border: 1px solid #70cfe0; padding: 4px; font-family: "Segoe UI"; font-size: 13px;
+                color: #eeeeee; background: #252E40;
+                border: 1px solid #6EAAC9; padding: 4px; font-family: "Segoe UI"; font-size: 13px;
             }
             QLabel#detailTitle { font-size: 14px; font-weight: 600; }
             QLabel#detailText { font-size: 14px; }
             QScrollArea { background: transparent; border: none; }
             QScrollBar:vertical {
-                background: #182233; width: 8px; border-radius: 4px;
+                background: #151A25; width: 8px; border-radius: 4px;
                 margin: 2px 0;
             }
             QScrollBar::handle:vertical {
                 background: #7ca9cc; min-height: 28px; border-radius: 4px;
             }
-            QScrollBar::handle:vertical:hover { background: #b5a1ff; }
+            QScrollBar::handle:vertical:hover { background: #B3E1F3; }
             QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
                 height: 0;
             }

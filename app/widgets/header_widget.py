@@ -221,7 +221,7 @@ class HeaderWidget(QWidget):
 
         title.setStyleSheet("""
             QLabel {
-                color: #eeeeee;
+                color: #F3F5F9;
                 background: transparent;
             }
         """)
@@ -240,7 +240,7 @@ class HeaderWidget(QWidget):
 
         subtitle.setStyleSheet("""
             QLabel {
-                color: #8f8f8f;
+                color: #ACB7CB;
                 background: transparent;
                 letter-spacing: 2px;
             }
@@ -261,7 +261,7 @@ class HeaderWidget(QWidget):
 
         divider.setStyleSheet("""
             QFrame {
-                background: #6b2027;
+                background: #465570;
                 border: none;
             }
         """)
@@ -292,7 +292,7 @@ class HeaderWidget(QWidget):
         )
         self.status_label.setStyleSheet("""
             QLabel {
-                color: #a34a53;
+                color: #E9BC82;
                 background: transparent;
             }
         """)
@@ -347,16 +347,16 @@ class HeaderWidget(QWidget):
         )
         self.settings_button.setStyleSheet("""
             QPushButton {
-                color: #f1e6e7;
-                background: #35171b;
-                border: 1px solid #87404a;
-                border-radius: 4px;
+                color: #F3F5F9;
+                background: #252E40;
+                border: 1px solid #43516B;
+                border-radius: 6px;
             }
 
             QPushButton:hover {
                 color: #ffffff;
-                background: #542027;
-                border-color: #c35a66;
+                background: #34415A;
+                border-color: #E9BC82;
             }
         """)
         if self.settings_callback is not None:
@@ -370,17 +370,17 @@ class HeaderWidget(QWidget):
         self.close_button.setToolTip("Fechar")
         self.close_button.setStyleSheet("""
             QPushButton {
-                color: #f1e6e7;
-                background: #35171b;
-                border: 1px solid #87404a;
-                border-radius: 4px;
+                color: #F3F5F9;
+                background: #252E40;
+                border: 1px solid #43516B;
+                border-radius: 6px;
                 font-size: 16px;
             }
 
             QPushButton:hover {
                 color: #ffffff;
-                background: #6b2027;
-                border-color: #e1848c;
+                background: #465570;
+                border-color: #F4D5AB;
             }
         """)
         self.close_button.clicked.connect(self.close_callback)
@@ -399,7 +399,7 @@ class HeaderWidget(QWidget):
 
         timer_label.setStyleSheet("""
             QLabel {
-                color: #eeeeee;
+                color: #F3F5F9;
                 background: transparent;
             }
         """)
@@ -440,12 +440,12 @@ class HeaderWidget(QWidget):
         painter.setOpacity(self.background_opacity)
         painter.fillRect(
             self.rect(),
-            QColor("#101010")
+            QColor("#10131C")
         )
 
         painter.setPen(
             QPen(
-                QColor("#252525"),
+                QColor("#354056"),
                 1
             )
         )

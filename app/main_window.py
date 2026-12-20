@@ -316,7 +316,7 @@ class MainWindow(QWidget):
 
         mechanic_title.setStyleSheet("""
             QLabel {
-                color: #9b9b9b;
+                color: #ACB7CB;
                 background: transparent;
                 letter-spacing: 2px;
             }
@@ -352,7 +352,7 @@ class MainWindow(QWidget):
 
         self.mechanic_label.setStyleSheet("""
             QLabel {
-                color: #eeeeee;
+                color: #F3F5F9;
                 background: transparent;
             }
         """)
@@ -424,7 +424,7 @@ class MainWindow(QWidget):
 
         self.next_label.setStyleSheet("""
             QLabel {
-                color: #a0a0a0;
+                color: #ACB7CB;
                 background: transparent;
             }
         """)
@@ -543,28 +543,28 @@ class MainWindow(QWidget):
 
             button.setStyleSheet("""
                 QPushButton {
-                    color: #f1e6e7;
-                    background: #35171b;
-                    border: 1px solid #87404a;
-                    border-radius: 4px;
+                    color: #F3F5F9;
+                    background: #252E40;
+                    border: 1px solid #43516B;
+                    border-radius: 6px;
                     padding: 0 9px;
                 }
 
                 QPushButton:hover {
                     color: #ffffff;
-                    background: #542027;
-                    border: 1px solid #c35a66;
+                    background: #34415A;
+                    border: 1px solid #E9BC82;
                 }
 
                 QPushButton:pressed {
-                    background: #6b2027;
-                    border-color: #e1848c;
+                    background: #465570;
+                    border-color: #F4D5AB;
                 }
 
                 QPushButton:disabled {
-                    color: #a8787d;
-                    background: #241619;
-                    border: 1px solid #533037;
+                    color: #8993A4;
+                    background: #202633;
+                    border: 1px solid #354056;
                 }
             """)
 
@@ -1255,17 +1255,17 @@ class MainWindow(QWidget):
 
             self.sound_button.setStyleSheet("""
                 QPushButton {
-                    color: #f1e6e7;
-                    background: #35171b;
-                    border: 1px solid #87404a;
-                    border-radius: 4px;
+                    color: #F3F5F9;
+                    background: #252E40;
+                    border: 1px solid #43516B;
+                    border-radius: 6px;
                     padding: 0 9px;
                 }
 
                 QPushButton:hover {
                     color: #ffffff;
-                    background: #542027;
-                    border: 1px solid #c35a66;
+                    background: #34415A;
+                    border: 1px solid #E9BC82;
                 }
             """)
 
@@ -1277,17 +1277,17 @@ class MainWindow(QWidget):
 
             self.sound_button.setStyleSheet("""
                 QPushButton {
-                    color: #cbb8bb;
-                    background: #241619;
-                    border: 1px solid #533037;
-                    border-radius: 4px;
+                    color: #ACB7CB;
+                    background: #202633;
+                    border: 1px solid #354056;
+                    border-radius: 6px;
                     padding: 0 9px;
                 }
 
                 QPushButton:hover {
                     color: #ffffff;
-                    background: #3b2024;
-                    border: 1px solid #87404a;
+                    background: #34415A;
+                    border: 1px solid #43516B;
                 }
             """)
 
@@ -1331,26 +1331,26 @@ class MainWindow(QWidget):
                 color: %s;
                 background: %s;
                 border: 1px solid %s;
-                border-radius: 4px;
+                border-radius: 6px;
                 padding: 0 9px;
             }
 
             QPushButton:hover {
                 color: #ffffff;
-                background: #542027;
-                border: 1px solid #c35a66;
+                background: #34415A;
+                border: 1px solid #E9BC82;
             }
             """
             % (
-                "#f1e6e7"
+                "#F3F5F9"
                 if self.visual_alerts_enabled
-                else "#cbb8bb",
-                "#35171b"
+                else "#ACB7CB",
+                "#252E40"
                 if self.visual_alerts_enabled
-                else "#241619",
-                "#87404a"
+                else "#202633",
+                "#43516B"
                 if self.visual_alerts_enabled
-                else "#533037"
+                else "#354056"
             )
         )
 

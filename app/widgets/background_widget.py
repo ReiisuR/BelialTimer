@@ -54,17 +54,17 @@ class BackgroundWidget(QWidget):
 
         gradient.setColorAt(
             0.0,
-            QColor("#151515")
+            QColor("#151A25")
         )
 
         gradient.setColorAt(
             0.55,
-            QColor("#0d0d0d")
+            QColor("#10131C")
         )
 
         gradient.setColorAt(
             1.0,
-            QColor("#080808")
+            QColor("#10131C")
         )
 
         painter.fillRect(
@@ -120,7 +120,7 @@ class BackgroundWidget(QWidget):
 
         painter.setPen(
             QPen(
-                QColor("#292929"),
+                QColor("#354056"),
                 1
             )
         )

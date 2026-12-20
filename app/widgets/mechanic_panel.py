@@ -222,7 +222,7 @@ class MainPanelBackground(QWidget):
         # Fundo base
         painter.fillRect(
             rect,
-            QColor("#111111")
+            QColor("#151A25")
         )
 
         # Imagem antiga
@@ -313,7 +313,7 @@ class MainPanelBackground(QWidget):
         # Borda
         painter.setPen(
             QPen(
-                QColor("#292929"),
+                QColor("#354056"),
                 1
             )
         )

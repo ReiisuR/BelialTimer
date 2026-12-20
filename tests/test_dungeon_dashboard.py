@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
+from PySide6.QtCore import QSettings
 from PySide6.QtGui import QColor, QImage, QImageReader, QPixmap
 from PySide6.QtWidgets import QApplication, QScrollArea
 from app.dungeon_dashboard import BANNER_DIR, BANNER_FILES, DungeonDashboard
@@ -16,8 +17,17 @@ class DungeonDashboardTests(unittest.TestCase):
     def setUpClass(cls):
         cls.application = QApplication.instance() or QApplication([])
 
+    def setUp(self):
+        # QSettings de teste isolado de favoritos reais do usuário.
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.preferences = QSettings(str(Path(directory.name) / "central.ini"), QSettings.Format.IniFormat)
+
+    def dashboard(self):
+        return DungeonDashboard(preferences=self.preferences)
+
     def test_original_banners_are_webp_and_display_in_the_dashboard(self):
-        dashboard = DungeonDashboard()
+        dashboard = self.dashboard()
         self.addCleanup(dashboard.close)
         dashboard.show()
         self.application.processEvents()
@@ -63,7 +73,7 @@ class DungeonDashboardTests(unittest.TestCase):
                 self.assertEqual(QPixmap(path).toImage(), QPixmap.fromImage(image).toImage(), filename)
 
             with patch("app.dungeon_dashboard.BANNER_DIR", banner_dir):
-                dashboard = DungeonDashboard()
+                dashboard = self.dashboard()
             self.addCleanup(dashboard.close)
             self.assertEqual({card.dungeon["id"] for card in dashboard.cards}, banners.keys())
             dashboard.show()
@@ -89,7 +99,7 @@ class DungeonDashboardTests(unittest.TestCase):
             (banner_dir / "belial.webp").write_bytes(b"invalid image")
             with patch("app.dungeon_dashboard.BANNER_DIR", banner_dir):
                 with self.assertLogs("app.dungeon_dashboard", level="DEBUG") as logs:
-                    dashboard = DungeonDashboard()
+                    dashboard = self.dashboard()
             self.addCleanup(dashboard.close)
             self.assertIn("belial.webp", "\n".join(logs.output))
             self.assertIn("imperador.webp", "\n".join(logs.output))
@@ -98,7 +108,7 @@ class DungeonDashboardTests(unittest.TestCase):
                 self.assertTrue(card.banner.text().startswith("◆"))
 
     def test_belial_card_emits_open_signal(self):
-        dashboard = DungeonDashboard()
+        dashboard = self.dashboard()
         calls = []
         dashboard.belial_requested.connect(lambda: calls.append(True))
         dashboard.open_belial_button.click()
@@ -106,7 +116,7 @@ class DungeonDashboardTests(unittest.TestCase):
         dashboard.close()
 
     def test_settings_navigation_emits_signal(self):
-        dashboard = DungeonDashboard()
+        dashboard = self.dashboard()
         calls = []
         dashboard.settings_requested.connect(lambda: calls.append(True))
         dashboard.settings_button.click()
@@ -114,14 +124,14 @@ class DungeonDashboardTests(unittest.TestCase):
         dashboard.close()
 
     def test_search_filters_cards_by_npc(self):
-        dashboard = DungeonDashboard()
+        dashboard = self.dashboard()
         dashboard.search_input.setText("Izzy")
         self.assertEqual(len(dashboard.cards), 2)
         self.assertEqual({card.dungeon["id"] for card in dashboard.cards}, {"darkweb", "never"})
         dashboard.close()
 
     def test_difficulty_filter_shows_only_matching_dungeons(self):
-        dashboard = DungeonDashboard()
+        dashboard = self.dashboard()
         dashboard.set_difficulty("Difícil")
         self.assertEqual([card.dungeon["id"] for card in dashboard.cards], ["pesadelo"])
         dashboard.close()
@@ -135,7 +145,7 @@ class DungeonDashboardTests(unittest.TestCase):
             path = Path(directory) / "config.json"
             save_config(DEFAULT_CONFIG, path)
             with patch("app.dungeon_guide.get_config_path", return_value=path):
-                dashboard = DungeonDashboard()
+                dashboard = self.dashboard()
                 try:
                     dashboard.show()
                     dashboard.search_input.setText("Neverland")
@@ -143,6 +153,7 @@ class DungeonDashboardTests(unittest.TestCase):
                     card = dashboard.cards[0]
                     self.assertFalse(card.banner.source.isNull())
                     card.action_button.click()
+                    dashboard.hero_action.click()
                     guide = dashboard.findChild(DungeonGuide)
                     self.assertTrue(guide.isVisible())
                     self.assertTrue(guide.summary.isVisible())
@@ -156,6 +167,7 @@ class DungeonDashboardTests(unittest.TestCase):
                     central.click()
                     self.assertFalse(guide.isVisible())
                     card.action_button.click()
+                    dashboard.hero_action.click()
                     self.assertEqual(dashboard.findChildren(DungeonGuide), [guide])
                     self.assertTrue(guide.isVisible())
                 finally:
@@ -163,15 +175,77 @@ class DungeonDashboardTests(unittest.TestCase):
                 self.assertFalse(guide.isVisible())
 
     def test_card_actions_describe_what_each_dungeon_opens(self):
-        dashboard = DungeonDashboard()
+        dashboard = self.dashboard()
         self.addCleanup(dashboard.close)
-        actions = {card.dungeon["id"]: card.action_button.text() for card in dashboard.cards}
-        self.assertEqual(actions.pop("pesadelo"), "ABRIR TIMER")
-        self.assertEqual(actions.pop("never"), "ABRIR GUIA")
-        self.assertEqual(set(actions.values()), {"VER ACESSO"})
+        actions = {card.dungeon["id"]: card.kind.text() for card in dashboard.cards}
+        self.assertEqual(actions.pop("pesadelo"), "Timer")
+        self.assertEqual(actions.pop("never"), "Guia")
+        self.assertEqual(set(actions.values()), {"Acesso"})
+        for card in dashboard.cards:
+            card.action_button.click()
+            expected = {"pesadelo": "Abrir timer", "never": "Abrir guia"}.get(card.dungeon["id"], "Ver acesso")
+            self.assertEqual(dashboard.hero_action.text(), expected)
+            self.assertEqual(dashboard.hero_title.text(), card.dungeon["name"])
+            self.assertEqual(dashboard.hero_npc.text(), card.dungeon["npc"])
+            self.assertEqual(dashboard.hero_location.text(), card.dungeon["location"])
+            self.assertEqual(dashboard.hero_art.source.toImage(), card.banner.source.toImage())
+            self.assertTrue(card.banner.selected)
+            self.assertEqual(sum(c.banner.selected for c in dashboard.cards), 1)
+            chips = [dashboard.difficulty_chips.itemAt(i).widget().text()
+                     for i in range(dashboard.difficulty_chips.count())
+                     if dashboard.difficulty_chips.itemAt(i).widget()]
+            self.assertEqual(chips, list(card.dungeon["difficulties"] or ("A definir",)))
+
+    def test_selecting_card_does_not_open_timer_until_hero_action(self):
+        dashboard = self.dashboard()
+        self.addCleanup(dashboard.close)
+        calls = []
+        dashboard.belial_requested.connect(lambda: calls.append("timer"))
+        dashboard.select_dungeon("never")
+        dashboard.cards[0].action_button.click()
+        self.assertEqual(dashboard.selected_id, "pesadelo")
+        self.assertEqual(calls, [])
+        dashboard.hero_action.click()
+        self.assertEqual(calls, ["timer"])
+
+    def test_favorites_persist_and_filter_without_changing_dungeon_catalog(self):
+        dashboard = self.dashboard()
+        self.addCleanup(dashboard.close)
+        dashboard.favorite_button.click()
+        self.assertEqual(dashboard.favorite_button.text(), "★")
+        dashboard.select_dungeon("never")
+        dashboard.favorite_button.click()
+        dashboard.favorites_nav.click()
+        self.assertEqual({card.dungeon["id"] for card in dashboard.cards}, {"pesadelo", "never"})
+        reopened = DungeonDashboard(QSettings(self.preferences.fileName(), QSettings.Format.IniFormat))
+        self.addCleanup(reopened.close)
+        reopened.favorites_nav.click()
+        self.assertEqual(reopened.favorites, {"pesadelo", "never"})
+        reopened.select_dungeon("never")
+        reopened.favorite_button.click()
+        self.assertEqual([card.dungeon["id"] for card in reopened.cards], ["pesadelo"])
+        reopened.favorite_button.click()
+        self.assertIsNone(reopened.selected_id)
+        self.assertEqual(reopened.cards, [])
+        reopened.central_nav.click()
+        self.assertEqual(len(reopened.cards), 6)
+
+    def test_hero_configure_uses_existing_settings_signal_only_for_belial(self):
+        dashboard = self.dashboard()
+        self.addCleanup(dashboard.close)
+        dashboard.show()
+        self.application.processEvents()
+        calls = []
+        dashboard.settings_requested.connect(lambda: calls.append(True))
+        self.assertTrue(dashboard.configure_timer.isVisible())
+        dashboard.configure_timer.click()
+        self.assertEqual(calls, [True])
+        dashboard.select_dungeon("never")
+        self.assertFalse(dashboard.configure_timer.isVisible())
+
 
     def test_sidebar_and_card_grid_fit_at_minimum_window_size(self):
-        dashboard = DungeonDashboard()
+        dashboard = self.dashboard()
         self.addCleanup(dashboard.close)
         dashboard.resize(dashboard.minimumSize())
         dashboard.show()
@@ -184,8 +258,31 @@ class DungeonDashboardTests(unittest.TestCase):
         self.assertEqual(scroll.horizontalScrollBar().maximum(), 0)
         self.assertGreater(scroll.verticalScrollBar().maximum(), 0)
 
+    def test_grid_reflows_without_recreating_cards(self):
+        dashboard = self.dashboard()
+        self.addCleanup(dashboard.close)
+        dashboard.resize(1450, 840)
+        dashboard.show()
+        self.application.processEvents()
+        self.assertEqual(dashboard._columns, 6)
+        initial = tuple(dashboard.cards)
+        self.assertEqual([card.dungeon["id"] for card in initial[:2]], ["pesadelo", "never"])
+        dashboard.resize(1000, 750)
+        self.application.processEvents()
+        self.assertEqual(dashboard._columns, 3)
+        dashboard.resize(650, 470)
+        self.application.processEvents()
+        self.assertEqual(dashboard._columns, 2)
+        self.assertEqual(tuple(dashboard.cards), initial)
+        dashboard.search_input.setText("sem resultados")
+        self.assertEqual(dashboard.results_count.text(), "0 DGs")
+        self.assertEqual(dashboard.cards, [])
+        self.assertTrue(dashboard.hero.isHidden())
+        dashboard.search_input.clear()
+        self.assertEqual(len(dashboard.cards), 6)
+
     def test_dashboard_is_not_always_on_top(self):
-        dashboard = DungeonDashboard()
+        dashboard = self.dashboard()
         self.assertEqual(dashboard.windowTitle(), "BelialTimer | Central de DGs")
         self.assertTrue(dashboard.open_belial_button.isEnabled())
         dashboard.close()
