@@ -33,7 +33,7 @@ class ConfigManagerTests(unittest.TestCase):
         self.assertIsNone(warning)
 
     def test_compact_art_preference_is_persisted(self):
-        for art in ("cotovelo", "sentada", "deitada"):
+        for art in ("cotovelo", "sentada", "deitada", "vespra"):
             save_config({"compact_art": art}, self.config_path)
             config, warning = load_config(self.config_path)
             self.assertEqual(config["compact_art"], art)

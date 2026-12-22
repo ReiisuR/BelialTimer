@@ -2,6 +2,9 @@
 
 ## Em desenvolvimento
 
+- A Vespra chega ao timer compacto como opção de arte animada. Ela reage à contagem e aos cliques sem alterar a sequência de mecânicas.
+- O README ganha uma nova capa e uma demonstração animada do timer.
+
 - Central cinematográfica baseada no mockup aprovado: destaque da DG selecionada, painel de acesso, seis cartões com textos sobre as artes, iluminação temática, busca e filtros.
 - Favoritos persistentes no dispositivo; seleção por clique ou teclado e ação principal contextual. Grade adaptável de duas, três ou seis colunas.
 - Timer compacto com arte em área própria, contador e controles redesenhados, preservando a resolução e o motor.

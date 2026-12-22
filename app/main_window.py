@@ -807,6 +807,7 @@ class MainWindow(QWidget):
         scheduled_alerts = []
 
         if self.timer_running:
+            self.compact_widget.vespra.set_countdown(remaining, self.visual_alerts_enabled)
             scheduled_alerts = self.update_alerts(
                 last_started_index,
                 next_index,
@@ -1713,6 +1714,7 @@ class MainWindow(QWidget):
     ):
 
         self.timer_engine.stop()
+        self.compact_widget.vespra.reset()
 
         self.countdown_pulse_timer.stop()
 

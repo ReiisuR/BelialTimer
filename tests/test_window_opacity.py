@@ -53,6 +53,25 @@ class WindowOpacityTests(unittest.TestCase):
         self.path_patch.stop()
         self.save_patch.stop()
 
+    def test_vespra_follows_timer_without_changing_schedule(self):
+        window = self.window
+        window.compact_widget.set_character_art("vespra")
+        pet = window.compact_widget.vespra
+        window.events = [{"time": 5, "short": "TESTE", "name": "TESTE"}]
+        window.visual_alerts_enabled = True
+        window.test_mode = True
+        with patch.object(window, "update_alerts", return_value=[]):
+            window.start_timer()
+            self.assertEqual(pet.target, "atenta")
+            window.update_timer(2)
+            self.assertEqual(window.compact_countdown_label.text(), "00:03")
+            self.assertEqual(pet.target, "alerta")
+            window.update_timer(5)
+            self.assertEqual(pet.target, "atenta")
+            self.assertTrue(window.timer_running)
+            window.reset_timer()
+            self.assertEqual(pet.clip, "idle")
+
     def test_background_and_text_opacity_are_independent(self):
         self.assertEqual(
             self.window.background.background_opacity,

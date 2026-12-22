@@ -1,5 +1,7 @@
 from copy import deepcopy
 
+from .vespra import Vespra
+
 from PySide6.QtCore import QSignalBlocker, Qt
 from PySide6.QtGui import QPainter, QPixmap, QTransform
 from PySide6.QtWidgets import (
@@ -277,6 +279,7 @@ class SettingsDialog(QDialog):
         self.compact_art_combo.addItem("Belial fixa (cotovelo)", "cotovelo")
         self.compact_art_combo.addItem("Belial sentada", "sentada")
         self.compact_art_combo.addItem("Belial deitada", "deitada")
+        self.compact_art_combo.addItem("Vespra (animada)", "vespra")
         self.compact_art_combo.setCurrentIndex(
             max(0, self.compact_art_combo.findData(compact_art))
         )
@@ -284,6 +287,9 @@ class SettingsDialog(QDialog):
         self.compact_art_preview.setFixedSize(150, 92)
         self.compact_art_preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.compact_art_preview.setObjectName("artPreview")
+        self.vespra_preview = Vespra(self.compact_art_preview)
+        self.vespra_preview.setGeometry(29, 0, 92, 92)
+        self.vespra_preview.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         compact_row = QHBoxLayout()
         compact_row.addWidget(self.compact_art_combo)
         compact_row.addWidget(self.compact_art_preview)
@@ -299,6 +305,11 @@ class SettingsDialog(QDialog):
 
     def _update_compact_art_preview(self):
         paths = {**BELIAL_ART_OPTIONS, "cotovelo": BELIAL_ELBOW_ART}
+        animated = self.compact_art_combo.currentData() == "vespra"
+        self.vespra_preview.setVisible(animated)
+        if animated:
+            self.compact_art_preview.clear()
+            return
         image_path = paths[self.compact_art_combo.currentData()]
         pixmap = QPixmap(image_path)
         if pixmap.isNull():
