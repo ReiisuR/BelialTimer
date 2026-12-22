@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
     QWidget
 )
 
+from .vespra import Vespra
 from .header_widget import BELIAL_ELBOW_ART, BELIAL_ART_OPTIONS, HeaderArtWidget
 
 
@@ -58,8 +59,12 @@ class CompactWindow(QWidget):
 
     def set_character_art(self, art_name):
         paths = {**BELIAL_ART_OPTIONS, "cotovelo": BELIAL_ELBOW_ART}
-        if art_name not in paths:
+        if art_name not in paths and art_name != "vespra":
             raise ValueError("Arte compacta desconhecida: {}".format(art_name))
+        self.character_art.setVisible(art_name != "vespra")
+        self.vespra.setVisible(art_name == "vespra")
+        if art_name == "vespra":
+            return
         self.character_art.set_image_path(paths[art_name])
         self.character_art.set_mirrored_horizontally(art_name == "deitada")
         self.character_art.update()
@@ -77,6 +82,8 @@ class CompactWindow(QWidget):
             }}
         """.format(alpha=alpha))
         self.character_art.set_background_opacity(alpha)
+        self.vespra.opacity = alpha
+        self.vespra.update()
 
     def _build_ui(
         self,
@@ -88,6 +95,10 @@ class CompactWindow(QWidget):
         # A arte tem uma área exclusiva: não cobre o cronômetro nem os botões.
         self.character_art = HeaderArtWidget(self, image_path=BELIAL_ELBOW_ART)
         self.character_art.setGeometry(12, 0, self.width() - 24, 126)
+        self.vespra = Vespra(self)
+        self.vespra.setGeometry((self.width() - 126) // 2, 0, 126, 126)
+        self.vespra.hide()
+        self._pet_press = None
         self.content_panel = QWidget(self)
         self.content_panel.setObjectName("compactPanel")
         self.content_panel.setGeometry(8, 126, self.width() - 16, self.height() - 134)
@@ -171,6 +182,18 @@ class CompactWindow(QWidget):
 
         if isinstance(watched, QPushButton):
             return super().eventFilter(watched, event)
+
+        if watched is self.vespra:
+            if event.type() == QEvent.Type.MouseButtonPress:
+                if event.button() == Qt.MouseButton.RightButton:
+                    self.vespra.react(event.button())
+                    return True
+                self._pet_press = event.globalPosition().toPoint()
+            elif event.type() == QEvent.Type.MouseButtonRelease and self._pet_press is not None:
+                delta = event.globalPosition().toPoint() - self._pet_press
+                self._pet_press = None
+                if event.button() == Qt.MouseButton.LeftButton and delta.manhattanLength() < 5:
+                    self.vespra.react(event.button())
 
         if event.type() == QEvent.Type.MouseButtonDblClick:
             self._drag_position = None

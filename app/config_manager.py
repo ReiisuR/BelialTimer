@@ -122,7 +122,7 @@ def load_config(path=None):
             invalid_keys.append("header_art")
 
     if "compact_art" in stored_config:
-        if stored_config["compact_art"] in ("sentada", "deitada", "cotovelo"):
+        if stored_config["compact_art"] in ("sentada", "deitada", "cotovelo", "vespra"):
             config["compact_art"] = stored_config["compact_art"]
         else:
             invalid_keys.append("compact_art")

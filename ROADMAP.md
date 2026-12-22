@@ -31,7 +31,8 @@ O BelialTimer está evoluindo de um timer exclusivo do Belial para uma **Central
 - [x] Editor reorganizado em **Geral**, **Belial** e **Mecânicas**, mantendo os valores e o esquema de configuração existentes.
 - [x] Redesign do compacto: arte em área própria sem sobrepor contador/controles, contador ampliado e paleta compartilhada com a Central. Aguardando validação no Windows.
 - [x] Paleta atualizada para a Neverland e janela normal legada, preservando respectivas artes, geometrias e comportamento.
-- [x] Configuração persistente de `compact_art` com opções `cotovelo`, `sentada` e `deitada`.
+- [x] Configuração persistente de `compact_art` com opções `cotovelo`, `sentada`, `deitada` e `vespra`.
+- [x] Vespra animada no compacto e na prévia do editor. Descanso, atenção, aviso nos três segundos finais e duas reações por clique. Testada em Qt offscreen. Falta validação no Windows.
 - [x] Pré-visualização da arte compacta no editor.
 - [x] Testes automatizados para catálogo, dashboard, configurações e compacto.
 
